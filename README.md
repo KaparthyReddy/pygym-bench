@@ -28,6 +28,8 @@ The sandbox is process-level isolation, not a security boundary. Hardening it ag
 |-------|--------|-------------|
 | `starter` (floor) | 0/12 | -0.010 |
 | `ollama:llama3.2:3b` | 10/12 | +0.881 |
+| `ollama:llama3.1:8b` | 12/12 | +0.968 |
+| `ollama:qwen2.5:7b-instruct` | 12/12 | +0.970 |
 | `oracle` (ceiling) | 12/12 | +0.970 |
 
 Both failures by llama3.2:3b (`lru_sim`, `eval_rpn`) came after the model's code passed the visible tests, so the hidden-test verifier caught a generalisation gap that the visible tests alone would have missed.
