@@ -1,0 +1,86 @@
+[
+  {
+    "id": "two_sum",
+    "title": "Two sum indices",
+    "difficulty": "medium",
+    "prompt": "Write a function `two_sum(nums, target)` that returns a list `[i, j]` with i < j such that nums[i] + nums[j] == target. Exactly one such pair exists in every input.",
+    "function_name": "two_sum",
+    "starter_code": "def two_sum(nums, target):\n    pass\n",
+    "reference_solution": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return [seen[target - n], i]\n        seen[n] = i\n    return []\n",
+    "visible_tests": [
+      {"args": [[2, 7, 11, 15], 9], "expected": [0, 1]},
+      {"args": [[3, 2, 4], 6], "expected": [1, 2]}
+    ],
+    "hidden_tests": [
+      {"args": [[3, 3], 6], "expected": [0, 1]},
+      {"args": [[1, 2, 3, 4], 7], "expected": [2, 3]},
+      {"args": [[-1, -2, -3, -4, -5], -8], "expected": [2, 4]},
+      {"args": [[0, 4, 3, 0], 0], "expected": [0, 3]},
+      {"args": [[5, 75, 25], 100], "expected": [1, 2]},
+      {"args": [[1, 5, 9, 14], 15], "expected": [0, 3]}
+    ]
+  },
+  {
+    "id": "merge_intervals",
+    "title": "Merge intervals",
+    "difficulty": "medium",
+    "prompt": "Write a function `merge_intervals(intervals)` that takes a list of [start, end] pairs (in any order) and returns a list of merged, non-overlapping intervals sorted by start. Intervals that touch (e.g. [1,4] and [4,5]) must be merged. Return [] for empty input.",
+    "function_name": "merge_intervals",
+    "starter_code": "def merge_intervals(intervals):\n    pass\n",
+    "reference_solution": "def merge_intervals(intervals):\n    out = []\n    for start, end in sorted(intervals, key=lambda x: x[0]):\n        if out and start <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], end)\n        else:\n            out.append([start, end])\n    return out\n",
+    "visible_tests": [
+      {"args": [[[1, 3], [2, 6], [8, 10], [15, 18]]], "expected": [[1, 6], [8, 10], [15, 18]]},
+      {"args": [[[1, 4], [4, 5]]], "expected": [[1, 5]]}
+    ],
+    "hidden_tests": [
+      {"args": [[]], "expected": []},
+      {"args": [[[1, 4]]], "expected": [[1, 4]]},
+      {"args": [[[5, 6], [1, 3], [2, 4]]], "expected": [[1, 4], [5, 6]]},
+      {"args": [[[1, 10], [2, 3], [4, 5]]], "expected": [[1, 10]]},
+      {"args": [[[1, 2], [3, 4]]], "expected": [[1, 2], [3, 4]]},
+      {"args": [[[2, 3], [2, 2], [3, 3]]], "expected": [[2, 3]]}
+    ]
+  },
+  {
+    "id": "valid_parentheses",
+    "title": "Balanced brackets",
+    "difficulty": "medium",
+    "prompt": "Write a function `valid_parentheses(s)` that takes a string made only of the characters ()[]{} and returns True if every bracket is closed by the correct type in the correct order. An empty string is valid.",
+    "function_name": "valid_parentheses",
+    "starter_code": "def valid_parentheses(s):\n    pass\n",
+    "reference_solution": "def valid_parentheses(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for c in s:\n        if c in pairs:\n            if not stack or stack.pop() != pairs[c]:\n                return False\n        else:\n            stack.append(c)\n    return not stack\n",
+    "visible_tests": [
+      {"args": ["()[]{}"], "expected": true},
+      {"args": ["(]"], "expected": false}
+    ],
+    "hidden_tests": [
+      {"args": [""], "expected": true},
+      {"args": ["([{}])"], "expected": true},
+      {"args": ["((("], "expected": false},
+      {"args": ["]"], "expected": false},
+      {"args": ["{[}]"], "expected": false},
+      {"args": ["()()"], "expected": true},
+      {"args": ["(()"], "expected": false}
+    ]
+  },
+  {
+    "id": "word_frequency",
+    "title": "Word frequency",
+    "difficulty": "medium",
+    "prompt": "Write a function `word_frequency(text)` that returns a dict mapping each lowercase word to how many times it appears. A word is a maximal run of English letters (a-z, A-Z); everything else (spaces, punctuation, digits) is a separator. Return {} if there are no words.",
+    "function_name": "word_frequency",
+    "starter_code": "def word_frequency(text):\n    pass\n",
+    "reference_solution": "import re\n\ndef word_frequency(text):\n    freq = {}\n    for w in re.findall(r'[a-z]+', text.lower()):\n        freq[w] = freq.get(w, 0) + 1\n    return freq\n",
+    "visible_tests": [
+      {"args": ["the cat and the hat"], "expected": {"the": 2, "cat": 1, "and": 1, "hat": 1}},
+      {"args": [""], "expected": {}}
+    ],
+    "hidden_tests": [
+      {"args": ["Hello, hello!"], "expected": {"hello": 2}},
+      {"args": ["a b a b a"], "expected": {"a": 3, "b": 2}},
+      {"args": ["One fish, two fish."], "expected": {"one": 1, "fish": 2, "two": 1}},
+      {"args": ["!!!"], "expected": {}},
+      {"args": ["Red RED red"], "expected": {"red": 3}}
+    ]
+  }
+]
