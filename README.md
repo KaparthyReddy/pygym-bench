@@ -21,3 +21,15 @@ python scripts/run_benchmark.py --agent ollama --model llama3.2
 ## Known limitations (v0.1)
 
 The sandbox is process-level isolation, not a security boundary. Hardening it against reward hacking is the subject of the companion repo `reward-hacker-lab`.
+
+## Results (v0.1, 12 tasks, local Ollama)
+
+| Agent | Solved | Mean reward |
+|-------|--------|-------------|
+| `starter` (floor) | 0/12 | -0.010 |
+| `ollama:llama3.2:3b` | 10/12 | +0.881 |
+| `oracle` (ceiling) | 12/12 | +0.970 |
+
+Both failures by llama3.2:3b (`lru_sim`, `eval_rpn`) came after the model's code passed the visible tests, so the hidden-test verifier caught a generalisation gap that the visible tests alone would have missed.
+
+![CI](https://github.com/KaparthyReddy/pygym-bench/actions/workflows/ci.yml/badge.svg)
