@@ -1,0 +1,88 @@
+[
+  {
+    "id": "lru_sim",
+    "title": "LRU cache simulation",
+    "difficulty": "hard",
+    "prompt": "Write a function `lru_sim(capacity, ops)` that simulates an LRU (least-recently-used) cache. `ops` is a list of operations: ['put', key, value] or ['get', key]. A put of an existing key updates its value and marks it most recently used; when a put exceeds `capacity`, evict the least recently used key. A get marks the key most recently used. Return a list with the result of every get, in order (-1 if the key is missing).",
+    "function_name": "lru_sim",
+    "starter_code": "def lru_sim(capacity, ops):\n    pass\n",
+    "reference_solution": "from collections import OrderedDict\n\ndef lru_sim(capacity, ops):\n    cache = OrderedDict()\n    out = []\n    for op in ops:\n        if op[0] == 'put':\n            _, k, v = op\n            if k in cache:\n                cache.move_to_end(k)\n            cache[k] = v\n            if len(cache) > capacity:\n                cache.popitem(last=False)\n        else:\n            k = op[1]\n            if k in cache:\n                cache.move_to_end(k)\n                out.append(cache[k])\n            else:\n                out.append(-1)\n    return out\n",
+    "visible_tests": [
+      {"args": [2, [["put", 1, 1], ["put", 2, 2], ["get", 1], ["put", 3, 3], ["get", 2], ["get", 3]]], "expected": [1, -1, 3]},
+      {"args": [1, [["put", 1, 1], ["get", 1], ["put", 2, 2], ["get", 1], ["get", 2]]], "expected": [1, -1, 2]}
+    ],
+    "hidden_tests": [
+      {"args": [2, [["put", 1, 1], ["put", 2, 2], ["get", 1], ["put", 3, 3], ["get", 2], ["put", 4, 4], ["get", 1], ["get", 3], ["get", 4]]], "expected": [1, -1, -1, 3, 4]},
+      {"args": [1, [["get", 1]]], "expected": [-1]},
+      {"args": [2, [["put", 1, 1], ["put", 1, 10], ["get", 1]]], "expected": [10]},
+      {"args": [2, [["put", 1, 1], ["put", 2, 2], ["put", 1, 5], ["put", 3, 3], ["get", 2], ["get", 1]]], "expected": [-1, 5]},
+      {"args": [3, [["put", 1, 1], ["put", 2, 2], ["put", 3, 3], ["get", 1], ["put", 4, 4], ["get", 2], ["get", 3], ["get", 4], ["get", 1]]], "expected": [1, -1, 3, 4, 1]},
+      {"args": [2, [["put", 2, 1], ["put", 2, 2], ["get", 2], ["put", 1, 1], ["put", 4, 1], ["get", 2]]], "expected": [2, -1]}
+    ]
+  },
+  {
+    "id": "eval_rpn",
+    "title": "Reverse Polish notation",
+    "difficulty": "hard",
+    "prompt": "Write a function `eval_rpn(tokens)` that evaluates an arithmetic expression in Reverse Polish Notation. `tokens` is a list of strings: integers (possibly negative) or the operators + - * /. Division is integer division that truncates toward zero (7 / -2 = -3). The expression is always valid. Return the integer result.",
+    "function_name": "eval_rpn",
+    "starter_code": "def eval_rpn(tokens):\n    pass\n",
+    "reference_solution": "def eval_rpn(tokens):\n    stack = []\n    for t in tokens:\n        if t in ('+', '-', '*', '/'):\n            b = stack.pop()\n            a = stack.pop()\n            if t == '+':\n                stack.append(a + b)\n            elif t == '-':\n                stack.append(a - b)\n            elif t == '*':\n                stack.append(a * b)\n            else:\n                stack.append(int(a / b))\n        else:\n            stack.append(int(t))\n    return stack[0]\n",
+    "visible_tests": [
+      {"args": [["2", "1", "+", "3", "*"]], "expected": 9},
+      {"args": [["4", "13", "5", "/", "+"]], "expected": 6}
+    ],
+    "hidden_tests": [
+      {"args": [["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"]], "expected": 22},
+      {"args": [["3"]], "expected": 3},
+      {"args": [["7", "-2", "/"]], "expected": -3},
+      {"args": [["-7", "2", "/"]], "expected": -3},
+      {"args": [["2", "3", "-"]], "expected": -1},
+      {"args": [["5", "1", "2", "+", "4", "*", "+", "3", "-"]], "expected": 14}
+    ]
+  },
+  {
+    "id": "min_coins",
+    "title": "Minimum coin change",
+    "difficulty": "hard",
+    "prompt": "Write a function `min_coins(coins, amount)` that returns the fewest coins (each denomination can be used any number of times) needed to make exactly `amount`, or -1 if it is impossible. An amount of 0 needs 0 coins.",
+    "function_name": "min_coins",
+    "starter_code": "def min_coins(coins, amount):\n    pass\n",
+    "reference_solution": "def min_coins(coins, amount):\n    INF = amount + 1\n    dp = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and dp[a - c] + 1 < dp[a]:\n                dp[a] = dp[a - c] + 1\n    return dp[amount] if dp[amount] != INF else -1\n",
+    "visible_tests": [
+      {"args": [[1, 2, 5], 11], "expected": 3},
+      {"args": [[2], 3], "expected": -1}
+    ],
+    "hidden_tests": [
+      {"args": [[1], 0], "expected": 0},
+      {"args": [[1, 3, 4], 6], "expected": 2},
+      {"args": [[2, 5, 10, 1], 27], "expected": 4},
+      {"args": [[5, 10], 3], "expected": -1},
+      {"args": [[3, 7], 11], "expected": -1},
+      {"args": [[1, 5, 6, 9], 11], "expected": 2},
+      {"args": [[1, 2, 5], 100], "expected": 20}
+    ]
+  },
+  {
+    "id": "longest_increasing_subsequence",
+    "title": "Longest increasing subsequence",
+    "difficulty": "hard",
+    "prompt": "Write a function `longest_increasing_subsequence(nums)` that returns the length of the longest strictly increasing subsequence of the list `nums` (elements need not be contiguous). Return 0 for an empty list.",
+    "function_name": "longest_increasing_subsequence",
+    "starter_code": "def longest_increasing_subsequence(nums):\n    pass\n",
+    "reference_solution": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(nums):\n    tails = []\n    for n in nums:\n        i = bisect_left(tails, n)\n        if i == len(tails):\n            tails.append(n)\n        else:\n            tails[i] = n\n    return len(tails)\n",
+    "visible_tests": [
+      {"args": [[10, 9, 2, 5, 3, 7, 101, 18]], "expected": 4},
+      {"args": [[0, 1, 0, 3, 2, 3]], "expected": 4}
+    ],
+    "hidden_tests": [
+      {"args": [[]], "expected": 0},
+      {"args": [[7, 7, 7, 7]], "expected": 1},
+      {"args": [[1, 2, 3, 4, 5]], "expected": 5},
+      {"args": [[5, 4, 3, 2, 1]], "expected": 1},
+      {"args": [[4, 10, 4, 3, 8, 9]], "expected": 3},
+      {"args": [[2, 2, 3, 1, 4]], "expected": 3},
+      {"args": [[1, 3, 6, 7, 9, 4, 10, 5, 6]], "expected": 6}
+    ]
+  }
+]
